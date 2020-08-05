@@ -1,5 +1,7 @@
-Welcome to the ROM-OpInf-Combustion-2D wiki! You may be looking for the following.
+Welcome to the ROM-OpInf-Combustion-2D wiki!
+This is the table of contents.
 
+- [**Operator Inference**](https://github.com/Willcox-Research-Group/rom-operator-inference-Python3/blob/master/DETAILS.md): summary of the Operator Inference procedure from the `rom_operator_inference` Python package docs.
 - [**Problem Statement**](./Problem-Statement): computational domain, state variables, and description of the data.
 - [**Installation and Setup**](./Installation-and-Setup): how to download the source code and the data files.
 - [**File Summary**](./File-Summary): short descriptions of the each file in the repository.
