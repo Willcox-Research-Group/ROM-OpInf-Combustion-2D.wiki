@@ -6,8 +6,7 @@ See [\[2\]](./References) for full details.
 We consider a two-dimensional representation of a combustion chamber with a single fuel injector.
 The geometry is pictured below.
 
-<!-- <p align="center"><img src="./figures/domain.svg"></p> -->
-<p align="center"><img src="https://raw.githubusercontent.com/Willcox-Research-Group/ROM-OpInf-Combustion-2D/master/docs/figures/domain.svg"></p>
+<p align="center"><img src="./figures/domain.svg"></p>
 
 Methane (CH<sub>4</sub>) is introduced upstream (from the left) through the small injector and oxygen (O<sub>2</sub>) is introduced upstream through the large injector.
 The chemicals react in a single-step combustion process, producing water (H<sub>2</sub>O) and carbon dioxide (CO<sub>2</sub>).
@@ -21,7 +20,7 @@ The dynamics also depend on the density of the mixture, the velocity of the flui
 
 | Variable Name | Symbol | Code | Units |
 |          ---: | :---:  | :--: | :--:  |
-| Pressure | _p_ | `p` | Pa | 
+| Pressure | _p_ | `p` | Pa |
 | _x_-velocity | _v_<sub>_x_</sub> | `vx` | m/s |
 | _y_-velocity | _v_<sub>_y_</sub> | `vy` | m/s |
 | Temperature | _T_ | `T` | K |

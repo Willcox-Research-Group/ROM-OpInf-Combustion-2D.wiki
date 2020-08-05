@@ -1,0 +1,11 @@
+# Figures and videos (.svg and .gif allowed)
+*.pdf
+*.ps
+*.eps
+*.jpeg
+*.png
+*.mp4
+
+# Python extras
+.ipynb_checkpoints/
+__pycache__/
