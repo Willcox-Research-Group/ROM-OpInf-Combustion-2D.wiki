@@ -1,1 +1,1 @@
-© Willcox Research Group 2020
+Back to [Willcox-Research-Group/ROM-OpInf-Combustion-2D](https://github.com/Willcox-Research-Group/ROM-OpInf-Combustion-2D)
