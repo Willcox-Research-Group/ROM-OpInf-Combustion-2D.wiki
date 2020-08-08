@@ -1,5 +1,7 @@
 This page walks through downloading the code and the associated data files.
-For example purposes, we assume the (small) code files are to be placed in a folder `~/Desktop/combustion/` and the (large) data files are to be placed in a folder `/storage/combustion/`.
+
+For this walkthrough, we assume the (small) code files are to be placed in a folder `~/Desktop/combustion/` and the (large) data files are to be placed in a folder `/storage/combustion/`.
+In the code examples, `$` indicates the command line.
 
 ## Download the Code
 
@@ -23,9 +25,22 @@ $ git checkout master           # Switch to the main branch.
 $ git pull upstream master      # Pull updates from the source repository.
 ```
 
+## Install Dependencies
+
+This repository requires Python 3 and is built on standard packages in the [SciPy ecosystem](https://www.scipy.org/about.html), namely [`numpy`](https://numpy.org/), [`scipy`](https://scipy.org/), [`h5py`](http://www.h5py.org/), and [`matplotlib`](https://matplotlib.org/).
+The central parts of the code also use the [`rom_operator_inference`](https://github.com/Willcox-Research-Group/rom-operator-inference-Python3).
+All dependencies are listed in [`requirements.txt`](../blob/master/requirements.txt) and can be installed via `pip`.
+
+```shell
+$ python3 -m pip install --upgrade pip
+$ python3 -m pip install -r ~/Desktop/combustion/requirements.txt
+```
+
+See [the dependency graph](../network/dependencies) for package version requirements.
+
 ## Download GEMS Data from Globus
 
-A dataset [\[3\]](./References) of 30,000 high-fidelity solution snapshots produced by the General Equation and Mesh Solver (GEMS) is publically available and hosted by [Globus](https://www.globus.org/).
+A dataset [\[3\]](./References) of 30,000 high-fidelity solution snapshots produced by the General Equation and Mesh Solver (GEMS) is publicly available and hosted by [Globus](https://www.globus.org/).
 See [this page](https://deepblue.lib.umich.edu/data/user-guide#download-globus) and the [Globus docs](https://docs.globus.org/how-to/) for login instructions.
 After logging in and locating the collection, the machine that will host the local copy of the data must be [set up as a globus endpoint](https://docs.globus.org/how-to/globus-connect-personal-linux).
 The following shell commands summarize the process.
@@ -55,7 +70,7 @@ $ ./globusconnectpersonal -stop
 In [`config.py`](../blob/master/config.py), set the [`BASE_FOLDER`](../blob/master/config.py#L22) variable to the directory where the processed data should be placed, preferably as an absolute path.
 This can be the folder containing the raw `.tar` data files or another folder.
 ```python
-# /Desktop/combustion/config.py
+# In ~/Desktop/combustion/config.py
 
 BASE_FOLDER = "/storage/combustion"
 ```
