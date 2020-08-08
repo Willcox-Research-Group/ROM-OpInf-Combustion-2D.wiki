@@ -66,7 +66,7 @@ Stacking these 30,000 data snapshots column-wise into a single matrix yields the
 
 ## Low-dimensional Models: Operator Inference
 
-Our goal is to employ [Operator Inference](https://github.com/Willcox-Research-Group/rom-operator-inference-Python3/blob/master/DETAILS.md) to learn low-dimensional reduced-order models (ROMs) that faithfully represent the combustion dynamics.
+Our goal is to employ Operator Inference to learn low-dimensional reduced-order models (ROMs) that faithfully represent the combustion dynamics.
 The learning takes place in the following steps (see, e.g., Algorithm 1 of [\[1\]](./References)).
 1. Transform ("lift") the GEMS variables **q**<sub>g</sub> to the learning variables **q**<sub>L</sub>, exposing a nearly-quadratic structure in the governing equations [\[2\]](./References).
 2. Scale each of the learning variables so that large-value variables (e.g., pressure and temperature) do not dominate the learning.
@@ -75,7 +75,7 @@ The learning takes place in the following steps (see, e.g., Algorithm 1 of [\[1\
 5. Estimate time derivatives of the projected data through finite differences.
 6. Use Operator Inference with an optimal regularization parameter to learn a ROM from the projected data.
 
-See [this page](https://github.com/Willcox-Research-Group/rom-operator-inference-Python3/blob/master/DETAILS.md) for an overview of Operator Inference and [**Documentation**](./Documentation) for details on using the code to do the ROM learning.
+See [**Operator Inference**](https://github.com/Willcox-Research-Group/rom-operator-inference-Python3/wiki/Operator-Inference) for a mathematical overview of Operator Inference and [**Documentation**](./Documentation) for details on using the code to do the ROM learning.
 
 ## Quantities of Interest
 
