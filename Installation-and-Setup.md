@@ -42,7 +42,7 @@ See [the dependency graph](../network/dependencies) for package version requirem
 
 A dataset [\[3\]](./References) of 30,000 high-fidelity solution snapshots produced by the General Equation and Mesh Solver (GEMS) is publicly available and hosted by [Globus](https://www.globus.org/).
 See [this page](https://deepblue.lib.umich.edu/data/user-guide#download-globus) and the [Globus docs](https://docs.globus.org/how-to/) for login instructions.
-After logging in and locating the collection, the machine that will host the local copy of the data must be [set up as a globus endpoint](https://docs.globus.org/how-to/globus-connect-personal-linux).
+To transfer the data set, the machine that will host it locally must first be [set up as a globus endpoint](https://docs.globus.org/how-to/globus-connect-personal-linux).
 The following shell commands summarize the process.
 ```shell
 # Create the data folder if needed.
@@ -59,9 +59,12 @@ $ ./globusconnectpersonal -setup --no-gui
 # Start the endpoint server.
 $ nohup ./globusconnectpersonal -start -restrict-paths rw/storage/combustion &
 ```
-At this point, select files from the collection on Globus to transfer to the endpoint.
+At this point, select files from the collection on Globus to transfer to the endpoint:
+
+[**Download Data from Globus**](https://app.globus.org/file-manager?origin_id=99d8c648-a9ff-11e7-aedd-22000a92523b&origin_path=%2Fdownload%2FDeepBlueData_gx41mj04d%2F)
+
 When the download process is finished, shut down the endpoint server with the following command.
-```
+```shell
 $ ./globusconnectpersonal -stop
 ```
 
