@@ -222,19 +222,51 @@ See [the API](https://github.com/Willcox-Research-Group/rom-operator-inference-P
 
 ## 4. Plot
 
+The script [step4_plot.py](../blob/master/step4_plot.py) loads and simulates ROMs trained in [step 3](#3-train), then plots pointwise results in time against the corresponding GEMS data.
+While predictions at a single point are not representative of accuracy as a whole for this problem, these plots are a good first-step for evaluating a ROM.
+
+There are two available plot types, indicated with the following command line flags.
+- `--time-traces`: learning variables in time at a single point of the computational domain. See [**Problem Statement**](./Problem-Statement) for the default locations.
+- `--statistical-features`: spatial averages of pressure, velocities, and temperature, as well as spatial integrals (sums) of species molar concentrations, both as functions of time.
+
 **Usage**
 
 ```
 python3 step4_plot.py --help
+python3 step4_plot.py TRAINSIZE --time-traces --modes R --regularization REG --location M [...]
+python3 step4_plot.py TRAINSIZE --statistical-features --modes R --regularization REG
+
+positional arguments:
+  TRAINSIZE             number of snapshots in the training data
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -tt, --time-traces    plot time traces for the given basis sizes and regularization parameters at the specified monitoring locations
+  -sf, --statistical-features
+                        plot spatial averages and species integrals for the ROM with the given basis size and regularization parameters
+  -r R, --modes R       number of POD modes used to project data
+  -reg REG, --regularization REG
+                        regularization parameter used in ROM training
+  -loc LOC [...], --location LOC [...]
+                        monitor locations for time trace plots
 ```
 
 **Examples**
 
 ```shell
-$ python3 step4_plot.py --help
+# Plot time traces of each variable at the monitor locations for the ROM trained from 10,000 snapshots with 22 POD modes and a regularization parameter 4e4.
+$ python3 step4_plot.py 10000 --time-traces --modes 22 --regularization 4e4
+
+# Plot spatial averages and species integrals for the ROM trained from 20,000 snapshots with 44 POD modes and a regularization parameter 5e4.
+$ python3 step4_plot.py 20000 --species-integral -modes 44 --regularization 5e4
 ```
 
-**Loading Results**:
+**Loading Results**: figures are saved as PDFs in the folder specified by [`config.figures_path()`](../blob/master/config.py#L235).
+
+```python
+>>> import config
+>>> print("figures are saved to", config.figures_path())
+```
 
 ## 5. Export
 
@@ -242,15 +274,50 @@ $ python3 step4_plot.py --help
 
 ```
 python3 step5_export.py --help
+python3 step5_export.py SNAPTYPE --timeindex IDX [...] --variables VAR [...] --trainsize TS [...] --modes R [...] --regularization REG [...]
+
+positional arguments:
+  SNAPTYPE              which snapshot types to save (gems, rom, error)
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -idx IDX [...], --timeindex IDX [...]
+                        indices of snapshots to save (default every 100th snapshot)
+  -vars VAR [...], --variables VAR [...]
+                        variables to save, a subset of config.ROM_VARIABLES (default all)
+  --trainsize TS        number of snapshots in the ROM training data
+  -r R, --modes R       ROM dimension (number of retained POD modes)
+  -reg REG, --regularization REG
+                        regularization parameter in the ROM training
 ```
 
 **Examples**
 
 ```shell
-$ python3 step5_export.py --help
+# Export every 100th snapshot (default) of GEMS data (all variables).
+$ python3 step5_export.py gems
+
+# Export only snapshot 5000 of GEMS data (all variables).
+$ python3 step5_export.py gems --timeindex 5000
+
+# Export only snapshot 4000 of GEMS pressure and temperature data.
+$ python3 step5_export.py gems --timeindex 4000 --variables p T
+
+# Export snapshot 4000 of reconstructed pressure, temperature, and methane data from the ROM trained from 10,000 snapshots, 22 POD modes, and regularization parameter 3e4.
+$ python3 step5_export.py rom --timeindex 4000 --variables p T CH4 --trainsize 10000 --modes 22 --regularization 3e4
+
+# Export every 100th snapshot of reconstructed ROM data (all variables) and the absolute errors, derived from the ROM trained from 20,000 snapshots, 44 POD modes, and regularization parameter 3e4.
+$ python3 step5_export.py rom error --trainsize 20000 --modes 44 --regularization 3e4
 ```
 
-**Loading Results**: use [Tecplot](https://www.tecplot.com/).
+**Loading Results**: data files are saved in the folder specified by [`config.tecplot_path()`](../blob/master/config.py#L241).
+
+```python
+>>> import config
+>>> print("Tecplot-friendly files are exported to", config.tecplot_path())
+```
+
+The files can be visualized with [Tecplot](https://www.tecplot.com/) (`File >> Load Data`, then check the `Contours` box).
 
 ## Complete Example
 
@@ -269,6 +336,26 @@ $ python3 step1.py /storage/combustion
 # Prepare a set of training data with 20,000 snapshots and 44 POD modes.
 $ python3 step2_preprocess.py 20000 44
 
-# Train a ROM for a wide range of regularization parameters.
-
+# Train ROMs for 20 regularization parameters from 1e3 to 1e7.
+$ python3 step3_train.py 20000 --gridsearch --modes 44 --regularization 1e3 1e7 --regrange 20
 ```
+
+The grid search selects λ near 30,000, so we do a more targeted search in that vicinity.
+
+```shell
+# Train a ROM with an optimal regularization parameter between 2e4 and 4e4.
+$ python3 step3_train.py 20000 --minimize --modes 44 --regularization 2e4 4e4
+```
+
+The minimization selects λ = 29638.
+Now we plot point-wise results and export data for visualization with Tecplot.
+
+```shell
+# Plot learning variable time traces and statistical features against the corresponding GEMS data.
+$ python3 step4_plot.py 20000 --time-traces --statistical-features --modes 44 --regularization 29638
+
+# Export every 100th snapshot to Tecplot for visualization.
+$ python3 step5_export.py gems rom --modes 44 --regularization 29638
+```
+
+The figures will be in `~/Desktop/combustion/figures/` and the Tecplot-friendly files will be in `/storage/combustion/tecdata/`.
