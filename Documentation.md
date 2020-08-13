@@ -16,9 +16,9 @@ The code itself is internally documented and can be accessed on the fly with dyn
 1. [**Unpack**](#1-unpack): extract GEMS data from raw `.tar` files.
 2. [**Preprocess**](#2-preprocess): prepare a set of training data.
 3. [**Train**](#3-train): learn ROMs from training data.
-4. [**Analyze**](#4-analyze): reconstruct and compare results of trained ROMs.
+4. [**Plot**](#4-plot): simulate trained ROMs and plot results.
 5. [**Export**](#5-export): write [Tecplot](https://www.tecplot.com/)-friendly files for full-domain visualization.
-- [**Full-Example**](#full-example)
+- [**Complete Example**](#complete-example)
 
 ## 1. Unpack
 
@@ -220,19 +220,21 @@ Here `rom` is an object of type `rom_operator_inference.InferredContinuousROM`.
 See [the API](https://github.com/Willcox-Research-Group/rom-operator-inference-Python3/wiki/API-Reference#inferredcontinuousrom) for documentation.
 
 
-## 4. Analyze
+## 4. Plot
 
 **Usage**
 
 ```
-python3 step4_analyze.py --help
+python3 step4_plot.py --help
 ```
 
 **Examples**
 
 ```shell
-$ python3 step4_analyze.py --help
+$ python3 step4_plot.py --help
 ```
+
+**Loading Results**:
 
 ## 5. Export
 
