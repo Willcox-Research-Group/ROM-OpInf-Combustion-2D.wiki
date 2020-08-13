@@ -37,9 +37,9 @@ The dynamics also depend on the density of the mixture, the velocity of the flui
 | Total energy | _e_ | `e` | J/m<sup>3</sup> |
 
 The variables are grouped in the following ways.
-- _Conservation variables_ **q**<sub>c</sub> = \[_p_, _ρv_<sub>_x_</sub>, _ρv_<sub>_y_</sub>, _ρe_, _Yρ_<sub>_1_</sub>, _Yρ_<sub>_2_</sub>, _Yρ_<sub>_3_</sub>, _Yρ_<sub>_4_</sub> \]<sup>T</sup>: independent variables of the governing conservation equations.
-- _GEMS variables_ **q**<sub>g</sub> = \[_p_, _v_<sub>_x_</sub>, _v_<sub>_y_</sub>, _T_, _Y_<sub>_1_</sub>, _Y_<sub>_2_</sub>, _Y_<sub>_3_</sub>, _Y_<sub>_4_</sub> \]<sup>T</sup>: solution variables of the finite volume CFD code that discretizes the conservation equations.
-- _Learning variables_ **q**<sub>L</sub> = \[_p_, _v_<sub>_x_</sub>, _v_<sub>_y_</sub>, _T_, _ξ_, _c_<sub>_1_</sub>, _c_<sub>_2_</sub>, _c_<sub>_3_</sub>, _c_<sub>_4_</sub> \]<sup>T</sup>: variables used by Operator Inference to learn a reduced-order model (ROM) for the problem.
+- _Conservation variables_ \[_p_, _ρv_<sub>_x_</sub>, _ρv_<sub>_y_</sub>, _ρe_, _Yρ_<sub>_1_</sub>, _Yρ_<sub>_2_</sub>, _Yρ_<sub>_3_</sub>, _Yρ_<sub>_4_</sub> \]<sup>T</sup>: independent variables of the governing conservation equations.
+- _GEMS variables_ \[_p_, _v_<sub>_x_</sub>, _v_<sub>_y_</sub>, _T_, _Y_<sub>_1_</sub>, _Y_<sub>_2_</sub>, _Y_<sub>_3_</sub>, _Y_<sub>_4_</sub> \]<sup>T</sup>: solution variables of the finite volume CFD code that discretizes the conservation equations.
+- _Learning variables_ \[_p_, _v_<sub>_x_</sub>, _v_<sub>_y_</sub>, _T_, _ξ_, _c_<sub>_1_</sub>, _c_<sub>_2_</sub>, _c_<sub>_3_</sub>, _c_<sub>_4_</sub> \]<sup>T</sup>: variables used by Operator Inference to learn a reduced-order model (ROM) for the problem.
 
 ## Governing Dynamics
 
@@ -53,22 +53,22 @@ The boundary conditions are as follows.
 - Upstream at the inlets: constant mass flow (fuel / oxidizer being injected).
 - Downstream at the outlet: non-reflecting while maintaining chamber pressure (reactants being ejected).
 
-It is shown in [\[2\]](./References) that by transforming from the conservative variables **q**<sub>c</sub> to **q**<sub>L</sub>, the governing equations become nearly quadratic.
-The strategy we pursue is to obtain high-dimensional simulation data, transform it to the variables **q**<sub>L</sub>, and learn a quadratic ROM from the transformed data with Operator Inference.
+It is shown in [\[2\]](./References) that by transforming from the conservative variables to the learning variables, the governing equations become nearly quadratic.
+The strategy we pursue is to obtain high-dimensional simulation data, transform it to the learning variables, and learn a quadratic ROM from the transformed data with Operator Inference.
 
 ## High-dimensional Data: GEMS
 
 The General Equation and Mesh Solver (GEMS), a finite-volume CFD code developed at Purdue University, was used to simulate the combustion conservation equations.
-The computational domain is discretized into _n_<sub>_x_</sub> = 38523 cells and the solution is computed for the 8 variables **q**<sub>g</sub>, resulting in _n_ = 38523 x 8 = 308184 entries for a full solution at a single time.
+The computational domain is discretized into 38,523 cells and the solution is computed for the 8 variables, resulting in 38,523 x 8 = 308,184 entries for a full solution at a single time.
 Data is available for 30,000 time steps with step size 10<sup>-7</sup>s, i.e., 3 ms of simulation time.
 See [**Installation and Setup**](./Installation-and-Setup) for download instructions.
-Stacking these 30,000 data snapshots column-wise into a single matrix yields the 308184x30000 snapshot matrix that constitutes available training data for a ROM.
+Stacking these 30,000 data snapshots column-wise into a single matrix yields the 308,184 x 30,000 snapshot matrix that constitutes available training data for a ROM.
 
 ## Low-dimensional Models: Operator Inference
 
 Our goal is to employ Operator Inference to learn low-dimensional reduced-order models (ROMs) that faithfully represent the combustion dynamics.
 The learning takes place in the following steps (see, e.g., Algorithm 1 of [\[1\]](./References)).
-1. Transform ("lift") the GEMS variables **q**<sub>g</sub> to the learning variables **q**<sub>L</sub>, exposing a nearly-quadratic structure in the governing equations [\[2\]](./References).
+1. Transform ("lift") the GEMS variables to the learning variables, exposing a nearly-quadratic structure in the governing equations [\[2\]](./References).
 2. Scale each of the learning variables so that large-value variables (e.g., pressure and temperature) do not dominate the learning.
 3. Compute the proper orthogonal decomposition (POD) of the scaled learning variables.
 4. Project the scaled data to the low-dimensional subspace defined by the POD basis.
@@ -81,7 +81,7 @@ See [**Operator Inference**](https://github.com/Willcox-Research-Group/rom-opera
 
 To judge the effectiveness of a learned ROM for this problem, we compare simulation output from the ROM to the output of GEMS in three main ways.
 - _Time traces_ of the learning variable at specified locations in the computational domain, e.g., the pressure at the corner of the domain above the injector as a function of time.
-- _Statistical features_ of the flow, e.g., the temperature averaged over the entire spatial domain as a function of time.
+- _Statistical features_ of the flow, e.g., the spatially-averaged temperature as a function of time.
 - _Coherent structures_ of the flow in two dimensions.
 
 See [**Results**](./Results) for plots and analysis.
