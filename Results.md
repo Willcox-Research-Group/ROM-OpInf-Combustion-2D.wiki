@@ -54,7 +54,27 @@
 
 ### Animations
 
-<p align="center"><img src="https://drive.google.com/uc?export=view&id=1HfKMyeHTwcLrc2_a2i50LoN-gjLjmez8"></p>
+**Pressure and Temperature**
+<p align="center">
+    <img src="https://drive.google.com/uc?export=view&id=1HfKMyeHTwcLrc2_a2i50LoN-gjLjmez8" width="400" hspace="100">
+    <img src="https://drive.google.com/uc?export=view&id=1HfKMyeHTwcLrc2_a2i50LoN-gjLjmez8" width="400">
+</p>
+
+**Velocities**
+<p align="center">
+    <img src="https://drive.google.com/uc?export=view&id=1HfKMyeHTwcLrc2_a2i50LoN-gjLjmez8" width="400" hspace="100">
+    <img src="https://drive.google.com/uc?export=view&id=1HfKMyeHTwcLrc2_a2i50LoN-gjLjmez8" width="400">
+</p>
+
+**Chemical Species**
+<p align="center">
+    <img src="https://drive.google.com/uc?export=view&id=1HfKMyeHTwcLrc2_a2i50LoN-gjLjmez8" width="400" hspace="100">
+    <img src="https://drive.google.com/uc?export=view&id=1HfKMyeHTwcLrc2_a2i50LoN-gjLjmez8" width="400">
+</p>
+<p align="center">
+    <img src="https://drive.google.com/uc?export=view&id=1HfKMyeHTwcLrc2_a2i50LoN-gjLjmez8" width="400" hspace="100">
+    <img src="https://drive.google.com/uc?export=view&id=1HfKMyeHTwcLrc2_a2i50LoN-gjLjmez8" width="400">
+</p>
 
 ## Comparison to POD-DEIM
 
