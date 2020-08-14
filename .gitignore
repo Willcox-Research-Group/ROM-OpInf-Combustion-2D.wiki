@@ -1,10 +1,11 @@
-# Figures and videos (.svg and .gif allowed)
+# Figures and videos (.svg allowed)
 *.pdf
 *.ps
 *.eps
 *.jpeg
 *.png
 *.mp4
+*.gif
 
 # Python extras
 .ipynb_checkpoints/
