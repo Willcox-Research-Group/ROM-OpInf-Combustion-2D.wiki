@@ -61,7 +61,7 @@ $ nohup ./globusconnectpersonal -start -restrict-paths rw/storage/combustion &
 ```
 At this point, select files from the collection on Globus to transfer to the endpoint:
 
-[**Download Data from Globus**](https://app.globus.org/file-manager?origin_id=99d8c648-a9ff-11e7-aedd-22000a92523b&origin_path=%2Fdownload%2FDeepBlueData_gx41mj04d%2F)
+<p align="center"><a target="_blank" href="https://app.globus.org/file-manager?origin_id=99d8c648-a9ff-11e7-aedd-22000a92523b&origin_path=%2Fdownload%2FDeepBlueData_gx41mj04d%2F"><b>Download Data from Globus</b></a></p>
 
 When the download process is finished, shut down the endpoint server with the following command.
 ```shell
