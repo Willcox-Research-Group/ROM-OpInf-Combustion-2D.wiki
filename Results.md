@@ -6,16 +6,10 @@
 
 **TODO**
 
-<div class="row">
-  <div class="column">
-    <img src="./figures/svdvals_decay.svg" alt="singular value decay" style="width:100%">
-  </div>
-  <div class="column">
-    <img src="./figures/svdvals_cumulative_energy.svg" alt="cumulative energies" style="width:100%">
-  </div>
-</div>
-
-<p align="center"><img src="./figures/svdvals_decay.svg"></p>
+<p align="center">
+    <img src="./figures/svdvals_decay.svg" style="width:45%">
+    <img src="./figures/svdvals_cumulative_energy.svg" style="width:45%">
+</p>
 
 <p align="center"><img src="./figures/svdvals_cumulative_energy.svg"></p>
 
