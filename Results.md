@@ -54,7 +54,7 @@
 
 ### Animations
 
-<p align="center"><img src="https://drive.google.com/file/d/1HfKMyeHTwcLrc2_a2i50LoN-gjLjmez8/view?usp=sharing"></p>
+<p align="center"><img src="https://drive.google.com/uc?export=view%id=1HfKMyeHTwcLrc2_a2i50LoN-gjLjmez8"></p>
 
 ## Comparison to POD-DEIM
 
