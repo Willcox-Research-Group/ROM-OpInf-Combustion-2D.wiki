@@ -7,8 +7,8 @@
 **TODO**
 
 <p align="center">
-    <img src="./figures/svdvals_decay.svg" width="300" hspace="30">
-    <img src="./figures/svdvals_cumulative_energy.svg" width="300">
+    <img src="./figures/svdvals_decay.svg" width="400" hspace="40">
+    <img src="./figures/svdvals_cumulative_energy.svg" width="400">
 </p>
 
 ### Time Traces
