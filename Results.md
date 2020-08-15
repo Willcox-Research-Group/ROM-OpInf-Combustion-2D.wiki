@@ -55,8 +55,8 @@
 ### Animations
 
 **Pressure and Temperature**
-<p align="center">
-    <img src="https://drive.google.com/uc?export=view&id=1HfKMyeHTwcLrc2_a2i50LoN-gjLjmez8" width="300" hspace="50">
+<p align="left">
+    <img src="https://drive.google.com/uc?export=view&id=1HfKMyeHTwcLrc2_a2i50LoN-gjLjmez8" width="300" hspace="100">
     <img src="https://drive.google.com/uc?export=view&id=1HfKMyeHTwcLrc2_a2i50LoN-gjLjmez8" width="300">
 </p>
 
