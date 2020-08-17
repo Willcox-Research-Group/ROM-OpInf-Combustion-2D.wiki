@@ -30,16 +30,16 @@
 **Specific Volume**
 <p align="center"><img src="./figures/pointtrace_xi.svg"></p>
 
-**CH<sub>4</sub>**
+**Methane**
 <p align="center"><img src="./figures/pointtrace_CH4.svg"></p>
 
-**O<sub>2</sub>**
+**Oxygen**
 <p align="center"><img src="./figures/pointtrace_O2.svg"></p>
 
-**H<sub>2</sub>O**
+**Water**
 <p align="center"><img src="./figures/pointtrace_H2O.svg"></p>
 
-**CO<sub>2</sub>**
+**Carbon Dioxide**
 <p align="center"><img src="./figures/pointtrace_CO2.svg"></p>
 
 ### Statistical Features
@@ -97,16 +97,16 @@
 **Specific Volume**
 <p align="center"><img src="./figures/comparepoddeim_xi.svg"></p>
 
-**CH<sub>4</sub>**
+**Methane**
 <p align="center"><img src="./figures/comparepoddeim_CH4.svg"></p>
 
-**O<sub>2</sub>**
+**Oxygen**
 <p align="center"><img src="./figures/comparepoddeim_O2.svg"></p>
 
-**H<sub>2</sub>O**
+**Water**
 <p align="center"><img src="./figures/comparepoddeim_H2O.svg"></p>
 
-**CO<sub>2</sub>**
+**Carbon Dioxide**
 <p align="center"><img src="./figures/comparepoddeim_CO2.svg"></p>
 
 ### Statistical Features
