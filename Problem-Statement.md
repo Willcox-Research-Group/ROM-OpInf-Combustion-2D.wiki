@@ -1,4 +1,4 @@
-This document summarizes the problem statement for the single-injector 2D combustor.
+This page summarizes the problem statement for the single-injector 2D combustor.
 See [\[2\]](./References) for full details.
 
 ## Computational Domain
@@ -8,8 +8,8 @@ The geometry is pictured below.
 
 <p align="center"><img src="./figures/domain.svg"></p>
 
-Methane (CH<sub>4</sub>) is introduced upstream (from the left) through the small injector and oxygen (O<sub>2</sub>) is introduced upstream through the large injector.
-The chemicals react in a single-step combustion process, producing water (H<sub>2</sub>O) and carbon dioxide (CO<sub>2</sub>).
+Methane (CH<sub>4</sub>) is introduced upstream (from the left) through the small injector and oxygen (O<sub>2</sub>) and water (H<sub>2</sub>) are introduced upstream through the large injector.
+The chemicals react in a single-step combustion process, producing carbon dioxide (CO<sub>2</sub>).
 The stoichiometric equation is CH<sub>4</sub> + 2O<sub>2</sub> -> 2H<sub>2</sub>O + CO<sub>2</sub>.
 Reactants flow downstream (to the right) and out, i.e., the right end of the domain is where combustion products are ejected.
 
