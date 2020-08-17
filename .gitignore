@@ -4,9 +4,14 @@
 *.eps
 *.jpeg
 *.png
+*.avi
 *.mp4
 *.gif
 
 # Python extras
 .ipynb_checkpoints/
 __pycache__/
+
+# Misc
+.DS_Store
+
