@@ -1,19 +1,42 @@
 ⚠️ UNDER CONSTRUCTION ⚠️
 
-<!-- <p align="center"><img src="./figures/bound_k10000_r047.svg"></p> -->
+This page contains visual results for [\[1\]](#References).
+<!-- See [**this Google Drive folder**]() for the complete collection of files, including high-resolution `.mp4` files for the animations. -->
+
+## Contents
+
+- [**Sensitivity to Training Data**](#sensitivity-to-training-data)
+    - Point Traces
+    - Statistical Features
+    - Full-domain Animations
+- [**Comparison to POD-DEIM**](#comparison-to-pod-deim)
+    - Point Traces
+    - Statistical Features
+    - Full-domain Animations
 
 ## Sensitivity to Training Data
 
-**TODO**
+The combustion problem exhibits rich and complex dynamics that are difficult to capture with POD-based reduced-order modeling techniques.
+Therefore, the reduced-order models produced by regularized Operator Inference are sensitive to the amount of data used in the learning.
+In this section, we compare ROMs learned through Operator Inference with the first _k_ = 10,000, 20,000, and 30,000 GEMS snapshots as training data.
+For the dimension _r_ of each ROM (the number of POD modes), we select the smallest integer such that the cumulative energy exceeds 98.5%.  Appropriate regularization factors λ are chosen via Algorithm 1 of [\[1\]](#References).
 
-<p align="center">
-    <img src="./figures/svdvals_decay.svg" width="400" hspace="40">
-    <img src="./figures/svdvals_cumulative_energy.svg" width="400">
-</p>
+|       |   _k_  |   _r_  |    λ   |
+| ----: | :----: | :----: | :----: |
+| ROM 1 | 10,000 |   22   | 34,610 |
+| ROM 2 | 20,000 |   44   | 29,638 |
+| ROM 3 | 30,000 |   68   | 52,878 |
 
-### Time Traces
+### Point Traces
 
-**TODO**
+The plots in this section show each learning variable in time at the four monitoring locations indicated below.
+
+<p align="center"><img src="./figures/domain.svg"></p>
+
+While it can be misleading to assess accuracy based on predictions at a single spatial point, these plots reveal several representative insights:
+- As the amount of training data increases, the ROM predictions change significantly and generally (but not always) improve.
+- Good ROM performance over the training region is not sufficient to produce good predictive behavior.
+- Variables with quasi-periodic behavior (pressure and velocities) are better approximated by the ROM than temperature and chemical species concentrations. Temperature in particular exhibits nonlinear, multiscale behavior that is difficult to capture.
 
 **Pressure**
 <p align="center"><img src="./figures/pointtrace_p.svg"></p>
@@ -44,7 +67,8 @@
 
 ### Statistical Features
 
-**TODO**
+The following plots show spatial averages and integrals of the learning variables as functions of time, which give a more global sense of the ROM predictive accuracy.
+In each case, the ROMs are able to accurately re-predict the training data and capture much of the overall system behavior in the prediction phase.
 
 **Spatial Averages**
 <p align="center"><img src="./figures/pointtrace_means.svg"></p>
@@ -52,7 +76,12 @@
 **Species Concentration Integrals**
 <p align="center"><img src="./figures/pointtrace_sums.svg"></p>
 
-### Animations
+### Full-domain Animations
+
+The following animations compare the three Operator Inference ROMs to the GEMS output over the entire domain.
+As with the point traces shown earlier, we see that the ROMs have impressive accuracy over the training region, but lose accuracy as they attempt to predict dynamics beyond the training horizon.
+However, many of the coherent features are reasonably predicted, especially the recirculation zone dynamics near the dump plane (_x_ = 0).
+
 
 **Pressure and Temperature**
 <p align="center">
@@ -78,9 +107,15 @@
 
 ## Comparison to POD-DEIM
 
-**TODO**
+The ROMs produced by regularized Operator Inference hold up well in comparison to more sophisticated methods.
+In this section, we compare the ROM trained from _k_ = 10,000 snapshots and _r_ = 22 POD modes (examined in [the previous section](#sensitivity-to-training-data)) with a state-of-the-art least-squares Petrov-Galerkin POD-DEIM method that directly queries the GEMS code for nonlinear residual evaluations.
+Operator Inference represents a significant speedup over POD-DEIM because it is completely independent of the GEMS code.
 
-### Time Traces
+|                                     |             GEMS | POD-DEIM ROM | Operator Inference ROM |
+| ----------------------------------: | :--------------: | :----------: | :--------------------: |
+| **Simulation time for 6ms of data** | ~1,200 CPU hours |  ~30 minutes |           ~0.5 seconds |
+
+### Point Traces
 
 **Pressure**
 <p align="center"><img src="./figures/comparepoddeim_p.svg"></p>
@@ -117,6 +152,5 @@
 **Species Concentration Integrals**
 <p align="center"><img src="./figures/comparepoddeim_sums.svg"></p>
 
-### Animations
+### Full-domain Animations
 
-**TODO**
