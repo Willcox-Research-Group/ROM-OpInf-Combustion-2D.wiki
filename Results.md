@@ -1,18 +1,16 @@
-⚠️ UNDER CONSTRUCTION ⚠️
-
 This page contains visual results for [\[1\]](#References).
 <!-- See [**this Google Drive folder**]() for the complete collection of files, including high-resolution `.mp4` files for the animations. -->
 
 ## Contents
 
 - [**Sensitivity to Training Data**](#sensitivity-to-training-data)
-    - Point Traces
-    - Statistical Features
-    - Full-domain Animations
+    - [**Point Traces**](#point-traces)
+    - [**Statistical Features**](#statistical-features)
+    - [**Full-domain Animations**](#full-domain-animations)
 - [**Comparison to POD-DEIM**](#comparison-to-pod-deim)
-    - Point Traces
-    - Statistical Features
-    - Full-domain Animations
+    - [**Point Traces**](#point-traces-1)
+    - [**Statistical Features**](#statistical-features-1)
+    - [**Full-domain Animations**](#full-domain-animations-1)
 
 ## Sensitivity to Training Data
 
@@ -154,3 +152,4 @@ Operator Inference represents a significant speedup over POD-DEIM because it is 
 
 ### Full-domain Animations
 
+**TODO**
