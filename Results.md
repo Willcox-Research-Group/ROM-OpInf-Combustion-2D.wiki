@@ -1,5 +1,6 @@
 This page contains visual results for [\[1\]](#References).
 See [**this Google Drive folder**](https://drive.google.com/drive/folders/1eXXqnEygECg9Xt5EL7Ob6R3YRzAG96oj?usp=sharing) for the complete collection of files, including high-resolution `.mp4` files for the animations.
+You may need to [enable cookies](https://www.whatismybrowser.com/guides/how-to-enable-cookies/) to view the animations in browser.
 
 ## Contents
 
