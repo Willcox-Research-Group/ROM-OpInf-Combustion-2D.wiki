@@ -80,8 +80,8 @@ See [**Operator Inference**](https://github.com/Willcox-Research-Group/rom-opera
 ## Quantities of Interest
 
 To judge the effectiveness of a learned ROM for this problem, we compare simulation output from the ROM to the output of GEMS in three main ways.
-- _Time traces_ of the learning variable at specified locations in the computational domain, e.g., the pressure at the corner of the domain above the injector as a function of time.
+- _Point traces_ of the learning variable at specified locations in the computational domain, e.g., the pressure at the corner of the domain above the injector as a function of time.
 - _Statistical features_ of the flow, e.g., the spatially-averaged temperature as a function of time.
-- _Coherent structures_ of the flow in two dimensions.
+- _Full-domain animations_ of the flow in two dimensions, allowing a comparison of coherent structures.
 
 See [**Results**](./Results) for plots and analysis.
