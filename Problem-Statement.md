@@ -8,7 +8,7 @@ The geometry is pictured below.
 
 <p align="center"><img src="./figures/domain.svg"></p>
 
-Methane (CH<sub>4</sub>) is introduced upstream (from the left) through the small injector and oxygen (O<sub>2</sub>) and water (H<sub>2</sub>) are introduced upstream through the large injector.
+Methane (CH<sub>4</sub>) is introduced upstream (from the left) through the small injector and oxygen (O<sub>2</sub>) and water vapor (H<sub>2</sub>O) are introduced upstream through the large injector.
 The chemicals react in a single-step combustion process, producing carbon dioxide (CO<sub>2</sub>).
 The stoichiometric equation is CH<sub>4</sub> + 2O<sub>2</sub> -> 2H<sub>2</sub>O + CO<sub>2</sub>.
 Reactants flow downstream (to the right) and out, i.e., the right end of the domain is where combustion products are ejected.
@@ -37,8 +37,8 @@ The dynamics also depend on the density of the mixture, the velocity of the flui
 | Total energy | _e_ | `e` | J/m<sup>3</sup> |
 
 The variables are grouped in the following ways.
-- _Conservation variables_ \[_p_, _ρv_<sub>_x_</sub>, _ρv_<sub>_y_</sub>, _ρe_, _Yρ_<sub>_1_</sub>, _Yρ_<sub>_2_</sub>, _Yρ_<sub>_3_</sub>, _Yρ_<sub>_4_</sub> \]<sup>T</sup>: independent variables of the governing conservation equations.
-- _GEMS variables_ \[_p_, _v_<sub>_x_</sub>, _v_<sub>_y_</sub>, _T_, _Y_<sub>_1_</sub>, _Y_<sub>_2_</sub>, _Y_<sub>_3_</sub>, _Y_<sub>_4_</sub> \]<sup>T</sup>: solution variables of the finite volume CFD code that discretizes the conservation equations.
+- _Conservative variables_ \[_p_, _ρv_<sub>_x_</sub>, _ρv_<sub>_y_</sub>, _ρe_, _Yρ_<sub>_1_</sub>, _Yρ_<sub>_2_</sub>, _Yρ_<sub>_3_</sub>, _Yρ_<sub>_4_</sub> \]<sup>T</sup>: independent variables of the governing conservation equations.
+- _Primitive variables_ \[_p_, _v_<sub>_x_</sub>, _v_<sub>_y_</sub>, _T_, _Y_<sub>_1_</sub>, _Y_<sub>_2_</sub>, _Y_<sub>_3_</sub>, _Y_<sub>_4_</sub> \]<sup>T</sup>: solution variables of the finite volume CFD code that discretizes the conservation equations.
 - _Learning variables_ \[_p_, _v_<sub>_x_</sub>, _v_<sub>_y_</sub>, _T_, _ξ_, _c_<sub>_1_</sub>, _c_<sub>_2_</sub>, _c_<sub>_3_</sub>, _c_<sub>_4_</sub> \]<sup>T</sup>: variables used by Operator Inference to learn a reduced-order model (ROM) for the problem.
 
 ## Governing Dynamics
@@ -68,7 +68,7 @@ Stacking these 30,000 data snapshots column-wise into a single matrix yields the
 
 Our goal is to employ Operator Inference to learn low-dimensional reduced-order models (ROMs) that faithfully represent the combustion dynamics.
 The learning takes place in the following steps (see, e.g., Algorithm 1 of [\[1\]](./References)).
-1. Transform ("lift") the GEMS variables to the learning variables, exposing a nearly-quadratic structure in the governing equations [\[2\]](./References).
+1. Transform ("lift") the primitive variables to the learning variables, exposing a nearly-quadratic structure in the governing equations [\[2\]](./References).
 2. Scale each of the learning variables so that large-value variables (e.g., pressure and temperature) do not dominate the learning.
 3. Compute the proper orthogonal decomposition (POD) of the scaled learning variables.
 4. Project the scaled data to the low-dimensional subspace defined by the POD basis.
