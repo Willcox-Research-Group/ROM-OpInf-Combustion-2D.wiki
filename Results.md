@@ -1,5 +1,5 @@
 This page contains visual results for [\[1\]](#References).
-<!-- See [**this Google Drive folder**]() for the complete collection of files, including high-resolution `.mp4` files for the animations. -->
+See [**this Google Drive folder**](https://drive.google.com/drive/folders/1eXXqnEygECg9Xt5EL7Ob6R3YRzAG96oj?usp=sharing) for the complete collection of files, including high-resolution `.mp4` files for the animations.
 
 ## Contents
 
@@ -79,17 +79,17 @@ In each case, the ROMs are able to accurately re-predict the training data and c
 We also compare the three Operator Inference ROMs to the GEMS output over the entire domain by animating each learning variable in time.
 As with the point traces shown earlier, we see that the ROMs have impressive accuracy over the training region, but lose accuracy as they attempt to predict dynamics beyond the training horizon.
 However, many of the coherent features are reasonably predicted, especially the recirculation zone dynamics near the dump plane (_x_ = 0).
-Below we display previews of animations for pressure and temperature.
-<!-- See [**this Google Drive folder**](TODO) for higher quality `.mp4` files of all learning variables. -->
+Below we display previews of animations for pressure, temperature _x_-velocity (horizontal), and methane.
+See [**this Google Drive folder**](https://drive.google.com/drive/folders/11iBUVCsdctA2XUunIJLuB6mFjXyp1vib?usp=sharing) for higher quality `.mp4` files of all learning variables.
 
 <p align="center">
     <img src="https://drive.google.com/uc?export=view&id=1gHFIpXUf782Tl9IlN8mO033iBczgdg-J" width="300" hspace="100">
     <img src="https://drive.google.com/uc?export=view&id=1te5mf7PtLcPM1D--QGBxcxIqNVyhr5xp" width="300">
 </p>
-<!-- <p align="center">
+<p align="center">
     <img src="https://drive.google.com/uc?export=view&id=1ZsSXySdXw7ozzQPk44IIpWPwOKFk9myS" width="300" hspace="100">
     <img src="https://drive.google.com/uc?export=view&id=1HfKMyeHTwcLrc2_a2i50LoN-gjLjmez8" width="300">
-</p> -->
+</p>
 
 ## Comparison to POD-DEIM
 
@@ -141,14 +141,14 @@ Operator Inference represents a significant speedup over POD-DEIM because it is 
 
 ### Full-domain Animations
 
-Below we display previews of animations for pressure and temperature.
-<!-- See [**this Google Drive folder**](TODO) for higher quality `.mp4` files of all learning variables. -->
+Below we display previews of animations for pressure, temperature _x_-velocity (horizontal), and methane.
+See [**this Google Drive folder**](https://drive.google.com/drive/folders/1p0e4SgSIo5aPgmsRad664OgtR9K0gcW6?usp=sharing) for higher quality `.mp4` files of all learning variables.
 
 <p align="center">
     <img src="https://drive.google.com/uc?export=view&id=1BFZgoHHqBNWddAtr8MJ9GKWe7pyboi3V" width="300" hspace="100">
     <img src="https://drive.google.com/uc?export=view&id=13rcKlq-bEx4Z0bV6myIqqgMYmYXzp3sX" width="300">
 </p>
-<!-- <p align="center">
+<p align="center">
     <img src="https://drive.google.com/uc?export=view&id=1UXeMs_0Pvyy4hVEpXa-bzkBnchBLRc7b" width="300" hspace="100">
     <img src="https://drive.google.com/uc?export=view&id=1JwsChkddD-p5afWh89lji3c7zSkOr2og" width="300">
-</p> -->
+</p>
