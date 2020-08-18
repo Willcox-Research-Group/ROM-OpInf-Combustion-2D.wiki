@@ -7,7 +7,7 @@ sensitivity:
 	zsh movie.sh sensitivity temperature
 	zsh movie.sh sensitivity xvelocity
 	zsh movie.sh sensitivity yvelocity
-	zsh movie.sh sensitivity specificvolume
+	# zsh movie.sh sensitivity specificvolume
 	zsh movie.sh sensitivity methane
 	zsh movie.sh sensitivity oxygen
 	zsh movie.sh sensitivity water
@@ -18,7 +18,7 @@ comparison:
 	zsh movie.sh comparison temperature
 	zsh movie.sh comparison xvelocity
 	zsh movie.sh comparison yvelocity
-	zsh movie.sh comparison specificvolume
+	# zsh movie.sh comparison specificvolume
 	zsh movie.sh comparison methane
 	zsh movie.sh comparison oxygen
 	zsh movie.sh comparison water

@@ -9,10 +9,12 @@ from collections import defaultdict
 
 # Global variables ============================================================
 
-MDREF = re.compile(r"\[.+?\]\((\./.+?)\)")
+MDREF = re.compile(r"\[.+?\]\((\./.+?)(?:#.+)\)")
 MDIMG = re.compile(r"""<img src=["'](\./.+?)["']>""")
 MDLINK = re.compile(r"\[(.+?)\]\(([^\.].+?)\)")
 
+SAFELIST = ("Download",
+            "Point Traces", "Statistical Features", "Full-domain Animations")
 
 # Tests =======================================================================
 
@@ -35,11 +37,12 @@ def check_file_references_exist(filelist):
                               "\n\t" + '\n\t'.join(badrefs))
 
 
-def check_author_links_consistent(filelist, safelist=("Download",)):
+def check_author_links_consistent(filelist, safelist=SAFELIST):
     """Make sure that Markdown hyperlink references of the type [text](url)
     link uniquely, e.g., detect the discrepancy between
     [test](www.site1.com) and [test](www.site2.com).
     """
+    safelist = list(safelist) + [f"**{s}**" for s in safelist]
     for filename in filelist:
         with open(filename, 'r') as infile:
             data = infile.read()

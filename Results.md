@@ -76,36 +76,15 @@ In each case, the ROMs are able to accurately re-predict the training data and c
 
 ### Full-domain Animations
 
-The following animations compare the three Operator Inference ROMs to the GEMS output over the entire domain.
+We also compare the three Operator Inference ROMs to the GEMS output over the entire domain by animating each learning variable in time.
+[**See this page**](./Sensitivity-to-Training-Data:-Animations) for animatino previews. <!-- and [**this Google Drive folder**](TODO) for higher quality `.mp4` files. -->
 As with the point traces shown earlier, we see that the ROMs have impressive accuracy over the training region, but lose accuracy as they attempt to predict dynamics beyond the training horizon.
 However, many of the coherent features are reasonably predicted, especially the recirculation zone dynamics near the dump plane (_x_ = 0).
-
-**Pressure and Temperature**
-<p align="center">
-    <img src="https://drive.google.com/uc?export=view&id=1gHFIpXUf782Tl9IlN8mO033iBczgdg-J" width="300" hspace="100">
-    <img src="https://drive.google.com/uc?export=view&id=1te5mf7PtLcPM1D--QGBxcxIqNVyhr5xp" width="300">
-</p>
-
-**Velocities**
-<p align="center">
-    <img src="https://drive.google.com/uc?export=view&id=1ZsSXySdXw7ozzQPk44IIpWPwOKFk9myS" width="300" hspace="100">
-    <img src="https://drive.google.com/uc?export=view&id=1BVkGtsgqKlDGAeuQGFxSAz4yGzgq9bjs" width="300">
-</p>
-
-**Chemical Species**
-<p align="center">
-    <img src="https://drive.google.com/uc?export=view&id=1HfKMyeHTwcLrc2_a2i50LoN-gjLjmez8" width="300" hspace="100">
-    <img src="https://drive.google.com/uc?export=view&id=1xA60T-d_o3juR5ObHaUcjOkQR9I-mq1m" width="300">
-</p>
-<p align="center">
-    <img src="https://drive.google.com/uc?export=view&id=1pQyh6YOZqb0rRT3BPBipXVkn4l-n_2FF" width="300" hspace="100">
-    <img src="https://drive.google.com/uc?export=view&id=1UvSDMjxB_dE5_9k_3LXSzEQF2E-u_026" width="300">
-</p>
 
 ## Comparison to POD-DEIM
 
 The ROMs produced by regularized Operator Inference hold up well in comparison to more sophisticated methods.
-In this section, we compare the ROM trained from _k_ = 10,000 snapshots and _r_ = 22 POD modes (examined in [the previous section](#sensitivity-to-training-data)) with a state-of-the-art least-squares Petrov-Galerkin POD-DEIM method that directly queries the GEMS code for nonlinear residual evaluations.
+In this section, we compare the ROM trained from _k_ = 20,000 snapshots and _r_ = 44 POD modes (examined in [the previous section](#sensitivity-to-training-data)) with a state-of-the-art least-squares Petrov-Galerkin POD-DEIM method that directly queries the GEMS code for nonlinear residual evaluations.
 Operator Inference represents a significant speedup over POD-DEIM because it is completely independent of the GEMS code.
 
 |                                     |             GEMS | POD-DEIM ROM | Operator Inference ROM |
@@ -151,24 +130,4 @@ Operator Inference represents a significant speedup over POD-DEIM because it is 
 
 ### Full-domain Animations
 
-**Pressure and Temperature**
-<p align="center">
-    <img src="https://drive.google.com/uc?export=view&id=1BFZgoHHqBNWddAtr8MJ9GKWe7pyboi3V" width="300" hspace="100">
-    <img src="https://drive.google.com/uc?export=view&id=13rcKlq-bEx4Z0bV6myIqqgMYmYXzp3sX" width="300">
-</p>
-
-**Velocities**
-<p align="center">
-    <img src="https://drive.google.com/uc?export=view&id=1UXeMs_0Pvyy4hVEpXa-bzkBnchBLRc7b" width="300" hspace="100">
-    <img src="https://drive.google.com/uc?export=view&id=1wGP34avgp18s3d2oj5jmrg1gCxC-XnKM" width="300">
-</p>
-
-**Chemical Species**
-<p align="center">
-    <img src="https://drive.google.com/uc?export=view&id=1JwsChkddD-p5afWh89lji3c7zSkOr2og" width="300" hspace="100">
-    <img src="https://drive.google.com/uc?export=view&id=1fmDYMr9Wce5srWYXSFS3CIWzJnm4yYag" width="300">
-</p>
-<p align="center">
-    <img src="https://drive.google.com/uc?export=view&id=1Eci8vIjFOnYLxhObqRBSg5aDEbHL4oxn" width="300" hspace="100">
-    <img src="https://drive.google.com/uc?export=view&id=1BYUZb2AMR1Pmd-RX-logpCyqxY1bMsW0" width="300">
-</p>
+[**See this page**](./Comparison-to-POD-DEIM:-Animations) for animation previews. <!-- and [**this Google Drive folder**](TODO) for higher quality `.mp4` files. -->
