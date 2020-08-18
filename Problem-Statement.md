@@ -13,6 +13,10 @@ The chemicals react in a single-step combustion process, producing carbon dioxid
 The stoichiometric equation is CH<sub>4</sub> + 2O<sub>2</sub> -> 2H<sub>2</sub>O + CO<sub>2</sub>.
 Reactants flow downstream (to the right) and out, i.e., the right end of the domain is where combustion products are ejected.
 
+<p align="center">
+    <img src="https://drive.google.com/uc?export=view&id=1yNKj-Hc5n8H89uHJHiG6IE1bhOwGFlZd" width="700">
+</p>
+
 ## State Variables
 
 In addition to the chemical species, the variables of greatest interest for engineering purposes are temperature and pressure.

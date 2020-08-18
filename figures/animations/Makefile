@@ -1,4 +1,4 @@
-.PHONY: all clean sensitivity comparison
+.PHONY: all clean sensitivity comparison other
 
 SHELL := zsh
 
@@ -24,7 +24,11 @@ comparison:
 	zsh movie.sh comparison water
 	zsh movie.sh comparison carbondioxide
 
-all: sensitivity comparison
+other:
+	zsh movie.sh other readme
+	zsh movie.sh other species
+
+all: sensitivity comparison other
 
 clean:
 	find . -type f -name "*.mp4" | xargs rm -fv
