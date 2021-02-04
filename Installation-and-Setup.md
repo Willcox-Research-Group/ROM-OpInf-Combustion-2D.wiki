@@ -59,7 +59,15 @@ $ ./globusconnectpersonal -setup --no-gui
 # Start the endpoint server.
 $ nohup ./globusconnectpersonal -start -restrict-paths rw/storage/combustion &
 ```
-At this point, select files from the collection on Globus to transfer to the endpoint:
+At this point, select the following files from the collection on Globus to transfer to the endpoint:
+- `grid.dat`
+- `Data_150000to159999.tar`
+- `Data_160000to169999.tar`
+- `Data_170000to179999.tar`
+- `Data_180000to189999.tar`
+- `Data_190000to199999.tar`
+- `Data_200000to209999.tar`
+- `Data_210000to219999.tar`
 
 <p align="center"><a target="_blank" href="https://deepblue.lib.umich.edu/data/concern/data_sets/6w924c14h/globus_download_redirect"><b>Download Data from Globus</b></a></p>
 
