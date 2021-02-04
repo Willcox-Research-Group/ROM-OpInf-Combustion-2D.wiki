@@ -51,7 +51,7 @@ $ mkdir -p /storage/combustion
 # Download the latest version of the Globus personal client (e.g., for a Linux machine).
 $ wget https://downloads.globus.org/globus-connect-personal/linux/stable/globusconnectpersonal-latest.tgz
 $ tar -vzxf globusconnectpersonal-latest.tgz     # Unpack the archive.
-$ cd globusconnectpersonal-3.1.1                 # Enter the created folder.
+$ cd globusconnectpersonal-*                     # Enter the created folder.
 
 # Set up the endpoint. This requires an auth code from Globus online.
 $ ./globusconnectpersonal -setup --no-gui
@@ -61,7 +61,7 @@ $ nohup ./globusconnectpersonal -start -restrict-paths rw/storage/combustion &
 ```
 At this point, select files from the collection on Globus to transfer to the endpoint:
 
-<p align="center"><a target="_blank" href="https://app.globus.org/file-manager?origin_id=99d8c648-a9ff-11e7-aedd-22000a92523b&origin_path=%2Fdownload%2FDeepBlueData_gx41mj04d%2F"><b>Download Data from Globus</b></a></p>
+<p align="center"><a target="_blank" href="https://deepblue.lib.umich.edu/data/concern/data_sets/6w924c14h/globus_download_redirect"><b>Download Data from Globus</b></a></p>
 
 When the download process is finished, shut down the endpoint server with the following command.
 ```shell
