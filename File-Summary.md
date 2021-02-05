@@ -4,6 +4,7 @@
 - [`utils.py`](../blob/master/utils.py): Utilities for logging and timing operations, loading and saving data, and saving figures.
 - [`chemistry_conversions.py`](../blob/master/chemistry_conversions.py): Tools for chemistry-related data conversions.
 - [`data_processing.py`](../blob/master/data_processing.py): Tools for (un)lifting and (un)scaling data.
+- [`inventory.py`](../blob/master/inventory.py): Script for listing saved data and ROM files.
 
 ## Main Routines
 
