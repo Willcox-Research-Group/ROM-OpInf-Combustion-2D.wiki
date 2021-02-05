@@ -18,24 +18,21 @@ You may need to [enable cookies](https://www.whatismybrowser.com/guides/how-to-e
 The combustion problem exhibits rich and complex dynamics that are difficult to capture with POD-based reduced-order modeling techniques.
 Therefore, the reduced-order models produced by regularized Operator Inference are sensitive to the amount of data used in the learning.
 In this section, we compare ROMs learned through Operator Inference with the first _k_ = 10,000, 20,000, and 30,000 GEMS snapshots as training data.
-For the dimension _r_ of each ROM (the number of POD modes), we select the smallest integer such that the cumulative energy exceeds 98.5%.  Appropriate regularization factors λ are chosen via Algorithm 1 of [\[1\]](#References).
+For the dimension _r_ of each ROM (the number of POD modes), we select the smallest integer such that the cumulative energy exceeds 98.5%.  Appropriate regularization hyperparameters λ<sub>1</sub> and λ<sub>2</sub> are chosen via Algorithm 1 of [\[1\]](#References).
 
-|       |   _k_  |   _r_  |    λ   |
-| ----: | :----: | :----: | :----: |
-| ROM 1 | 10,000 |   22   | 34,610 |
-| ROM 2 | 20,000 |   44   | 29,638 |
-| ROM 3 | 30,000 |   68   | 52,878 |
+|       |   _k_  |   _r_  | λ<sub>1</sub> | λ<sub>2</sub> |
+| ----: | :----: | :----: | ------------: | :-----------: |
+| ROM 1 | 10,000 |   22   |            91 |     32251     |
+| ROM 2 | 20,000 |   43   |           316 |     18199     |
+| ROM 3 | 30,000 |   66   |           105 |     27906     |
 
 ### Point Traces
 
-The plots in this section show each learning variable in time at the four monitoring locations indicated below.
+The plots in this section show several learning variable in time at the four monitoring locations indicated below.
 
 <p align="center"><img src="./figures/domain.svg"></p>
 
-While it can be misleading to assess accuracy based on predictions at a single spatial point, these plots reveal several representative insights:
-- As the amount of training data increases, the ROM predictions change significantly and generally (but not always) improve.
-- Good ROM performance over the training region is not sufficient to produce good predictive behavior.
-- Variables with quasi-periodic behavior (pressure and velocities) are better approximated by the ROM than temperature and chemical species concentrations. Temperature in particular exhibits nonlinear, multiscale behavior that is difficult to capture.
+While it can be misleading to assess accuracy based on predictions at a single spatial point, the following plots show that the pressure and velocity frequencies are well captured throughout the time domain, though the amplitudes are sometimes less accurate in the prediction regime.
 
 **Pressure**
 <p align="center"><img src="./figures/pointtrace_p.svg"></p>
@@ -46,28 +43,10 @@ While it can be misleading to assess accuracy based on predictions at a single s
 **_y_-velocity**
 <p align="center"><img src="./figures/pointtrace_vy.svg"></p>
 
-**Temperature**
-<p align="center"><img src="./figures/pointtrace_T.svg"></p>
+### Spatial Statistical Features
 
-**Specific Volume**
-<p align="center"><img src="./figures/pointtrace_xi.svg"></p>
-
-**Methane**
-<p align="center"><img src="./figures/pointtrace_CH4.svg"></p>
-
-**Oxygen**
-<p align="center"><img src="./figures/pointtrace_O2.svg"></p>
-
-**Water**
-<p align="center"><img src="./figures/pointtrace_H2O.svg"></p>
-
-**Carbon Dioxide**
-<p align="center"><img src="./figures/pointtrace_CO2.svg"></p>
-
-### Statistical Features
-
-The following plots show spatial averages and integrals of the learning variables as functions of time, which give a more global sense of the ROM predictive accuracy.
-In each case, the ROMs are able to accurately re-predict the training data and capture much of the overall system behavior in the prediction phase.
+The following plots show spatial averages and integrals of the learning variables as functions of time, which give a more global sense of the ROM predictive accuracy and the predicted chemical reaction rate.
+In each case, the ROMs are able to accurately re-predict the training data and capture much of the overall system behavior in the prediction phase, with slightly more training error as the number of snapshots increases.
 
 **Spatial Averages**
 <p align="center"><img src="./figures/pointtrace_means.svg"></p>
@@ -114,25 +93,7 @@ Operator Inference represents a significant speedup over POD-DEIM because it is 
 **_y_-velocity**
 <p align="center"><img src="./figures/comparepoddeim_vy.svg"></p>
 
-**Temperature**
-<p align="center"><img src="./figures/comparepoddeim_T.svg"></p>
-
-**Specific Volume**
-<p align="center"><img src="./figures/comparepoddeim_xi.svg"></p>
-
-**Methane**
-<p align="center"><img src="./figures/comparepoddeim_CH4.svg"></p>
-
-**Oxygen**
-<p align="center"><img src="./figures/comparepoddeim_O2.svg"></p>
-
-**Water**
-<p align="center"><img src="./figures/comparepoddeim_H2O.svg"></p>
-
-**Carbon Dioxide**
-<p align="center"><img src="./figures/comparepoddeim_CO2.svg"></p>
-
-### Statistical Features
+### Spatial Statistical Features
 
 **Spatial Averages**
 <p align="center"><img src="./figures/comparepoddeim_means.svg"></p>
