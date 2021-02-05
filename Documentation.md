@@ -13,11 +13,11 @@ The code itself is internally documented and can be accessed on the fly with dyn
 
 ## Contents
 
-1. [**Unpack**](#1-unpack): extract GEMS data from raw `.tar` files.
-2. [**Preprocess**](#2-preprocess): prepare a set of training data.
-3. [**Train**](#3-train): learn ROMs from training data.
-4. [**Plot**](#4-plot): simulate trained ROMs and plot results.
-5. [**Export**](#5-export): write [Tecplot](https://www.tecplot.com/)-readable files for full-domain visualization.
+- [**1. Unpack**](#1-unpack): extract GEMS data from raw `.tar` files.
+- [**2. Preprocess**](#2-preprocess): prepare a set of training data.
+- [**3. Train**](#3-train): learn ROMs from training data.
+- [**4. Plot**](#4-plot): simulate trained ROMs and plot results.
+- [**5. Export**](#5-export): write [Tecplot](https://www.tecplot.com/)-readable files for full-domain visualization.
 - [**Complete Example**](#complete-example)
 
 ## 1. Unpack
