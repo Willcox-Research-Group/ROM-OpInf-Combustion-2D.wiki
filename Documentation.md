@@ -305,11 +305,11 @@ $ python3 step5_export.py gems --timeindex 5000
 # Export only snapshot 4000 of GEMS pressure and temperature data.
 $ python3 step5_export.py gems --timeindex 4000 --variables p T
 
-# Export snapshot 4000 of reconstructed pressure, temperature, and methane data from the ROM trained from 10,000 snapshots, 22 POD modes, and regularization parameter 3e4.
-$ python3 step5_export.py rom --timeindex 4000 --variables p T CH4 --trainsize 10000 --modes 22 --regularization 3e4
+# Export snapshot 4000 of reconstructed pressure, temperature, and methane data from the ROM trained from 10,000 snapshots, 22 POD modes, and regularization hyperparameters 200 and 30000.
+$ python3 step5_export.py rom --timeindex 4000 --variables p T CH4 --trainsize 10000 --modes 22 --regularization 2e2 3e4
 
-# Export every 100th snapshot of reconstructed ROM data (all variables) and the absolute errors, derived from the ROM trained from 20,000 snapshots, 44 POD modes, and regularization parameter 3e4.
-$ python3 step5_export.py rom error --trainsize 20000 --modes 44 --regularization 3e4
+# Export every 100th snapshot of reconstructed ROM data (all variables) and the absolute errors, derived from the ROM trained from 20,000 snapshots, 44 POD modes, and regularization hyperparameter 100 and 40000.
+$ python3 step5_export.py rom error --trainsize 20000 --modes 44 --regularization 1e2 4e4
 ```
 
 **Loading Results**: data files are saved in the folder specified by [`config.tecplot_path()`](../blob/master/config.py#L213).
@@ -354,11 +354,11 @@ Now we plot point-wise results and export data for visualization with Tecplot.
 
 ```shell
 # Plot learning variable point traces and spatial statistics against the corresponding GEMS data.
-$ python3 step4_plot.py --point-traces 20000 43 322 18199
-$ python3 step4_plot.py --spatial-statistics 20000 43 322 18199
+$ python3 step4_plot.py --point-traces 20000 44 322 18199
+$ python3 step4_plot.py --spatial-statistics 20000 44 322 18199
 
 # Export every 100th snapshot to Tecplot for visualization.
-$ python3 step5_export.py gems rom --modes 44 --regularization 29638
+$ python3 step5_export.py gems rom --trainsize 20000 --modes 44 --regularization 322 18199
 ```
 
 The figures will be in `~/Desktop/combustion/figures/` and the Tecplot-friendly files will be in `/storage/combustion/tecdata/`.
