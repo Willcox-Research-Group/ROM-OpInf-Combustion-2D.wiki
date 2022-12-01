@@ -1,4 +1,4 @@
-This page contains visual results for [\[1\]](#References).
+This page contains visual results for the paper by [McQuarrie et al.](#References).
 
 ## Contents
 
