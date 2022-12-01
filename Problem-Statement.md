@@ -1,5 +1,5 @@
 This page summarizes the problem statement for the single-injector 2D combustor.
-See [\[2\]](./References) for full details.
+See [Swischuk et al.](./References) for full details.
 
 ## Computational Domain
 
@@ -57,7 +57,7 @@ The boundary conditions are as follows.
 - Upstream at the inlets: constant mass flow (fuel / oxidizer being injected).
 - Downstream at the outlet: non-reflecting while maintaining chamber pressure (reactants being ejected).
 
-It is shown in [\[2\]](./References) that by transforming from the conservative variables to the learning variables, the governing equations become nearly quadratic.
+It is shown in [Swischuk et al.](./References) that by transforming from the conservative variables to the learning variables, the governing equations become nearly quadratic.
 The strategy we pursue is to obtain high-dimensional simulation data, transform it to the learning variables, and learn a quadratic ROM from the transformed data with Operator Inference.
 
 ## High-dimensional Data: GEMS
@@ -71,8 +71,8 @@ Stacking these 30,000 data snapshots column-wise into a single matrix yields the
 ## Low-dimensional Models: Operator Inference
 
 Our goal is to employ Operator Inference to learn low-dimensional reduced-order models (ROMs) that faithfully represent the combustion dynamics.
-The learning takes place in the following steps (see, e.g., Algorithm 1 of [\[1\]](./References)).
-1. Transform ("lift") the primitive variables to the learning variables, exposing a nearly-quadratic structure in the governing equations [\[2\]](./References).
+The learning takes place in the following steps (see, e.g., Algorithm 1 of [McQuarrie et al.](./References)).
+1. Transform ("lift") the primitive variables to the learning variables, exposing a nearly-quadratic structure in the governing equations (see [Swischuck et al.](./References)).
 2. Scale each of the learning variables so that large-value variables (e.g., pressure and temperature) do not dominate the learning.
 3. Compute the proper orthogonal decomposition (POD) of the scaled learning variables.
 4. Project the scaled data to the low-dimensional subspace defined by the POD basis.
