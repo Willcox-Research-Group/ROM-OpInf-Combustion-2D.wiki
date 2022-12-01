@@ -1,5 +1,3 @@
-[**Operator Inference**](https://github.com/Willcox-Research-Group/rom-operator-inference-Python3/wiki/Operator-Inference): summary of Operator Inference from the [`rom_operator_inference`](https://github.com/Willcox-Research-Group/rom-operator-inference-Python3) Python package docs.
-
 [**Problem Statement**](./Problem-Statement): computational domain, state variables, and description of the data.
 
 [**Installation and Setup**](./Installation-and-Setup): how to download the source code and the data files.
